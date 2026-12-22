@@ -62,7 +62,7 @@ def genera_ricetta_ai(gemini_key, richiesta_utente, dispensa, solo_veg,
     """
 
     risposta = client.models.generate_content(
-        model="gemini-3.8-flash-lite",
+        model="gemini-3.5-flash-lite",
         contents=prompt,
         config=types.GenerateContentConfig(
             response_mime_type="application/json",
