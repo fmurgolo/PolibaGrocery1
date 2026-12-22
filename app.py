@@ -195,7 +195,8 @@ elif page == 6:
             try:
                 with st.spinner("Lo chef sta pensando…"):
                     S.ricetta_ai = r = sv.genera_ricetta_ai(gem, q, dispensa, S.p_veg, S.p_evita, S.p_tempo, S.p_vegana)
-            except Exception as e: st.error(f"Errore servizio esterno: {type(e).__name__}")
+            except Exception as e:
+    st.error(f"Errore servizio esterno: {type(e).__name__} — {e}")
     if r := S.get("ricetta_ai"):
         st.subheader(r["nome"]); st.write(r.get("descrizione", ""))
         st.caption("Ricetta generata da AI: controlla allergeni. Quantità stimate (1 confezione ogni 4 porzioni).")
